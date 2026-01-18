@@ -1,0 +1,7 @@
+{
+  "name": "car-shop",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
