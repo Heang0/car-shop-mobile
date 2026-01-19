@@ -1,0 +1,252 @@
+<ion-content [fullscreen]="true" class="detail" scrollEvents="true" (ionScroll)="handleScroll($event)">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <div class="loading-spinner">
+        <div class="spinner-circle"></div>
+        <div class="spinner-car">
+          <ion-icon name="car-sport-outline"></ion-icon>
+        </div>
+      </div>
+      <h3 class="loading-text">Loading car details...</h3>
+      <p class="loading-subtext">Please wait a moment</p>
+    </div>
+  </div>
+
+  <!-- Car Content -->
+  <ng-container *ngIf="!isLoading && car">
+    <!-- Hero Section with Parallax -->
+    <div class="hero-section" #heroSection>
+      <div class="hero-background" [style.background-image]="'url(' + car.imageUrl + ')'"></div>
+      
+      <!-- Navigation Bar -->
+      <div class="hero-nav" [class.hero-nav--scrolled]="isScrolled">
+        <button class="nav-btn" (click)="goBack()" aria-label="Back">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+        
+        <div class="nav-title" *ngIf="isScrolled">
+          <span class="nav-title__make">{{ car.make }}</span>
+          <span class="nav-title__model">{{ car.model }}</span>
+        </div>
+        
+        <div class="nav-actions">
+          <button class="nav-btn" (click)="shareCar()" aria-label="Share">
+            <ion-icon name="share-outline"></ion-icon>
+          </button>
+          <button class="nav-btn nav-btn--favorite" (click)="toggleFavorite()" aria-label="Favorite">
+            <ion-icon [name]="isFav ? 'heart' : 'heart-outline'" [style.color]="isFav ? '#ef4444' : 'white'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <div class="car-badge">
+          <span class="car-badge__year">{{ car.year }}</span>
+          <span class="car-badge__divider">•</span>
+          <span class="car-badge__type">{{ car.fuelType }}</span>
+        </div>
+        
+        <h1 class="hero-title">{{ car.make }} {{ car.model }}</h1>
+        
+        <div class="hero-rating">
+          <div class="stars">
+            <ion-icon name="star" *ngFor="let i of [1,2,3,4,5]"></ion-icon>
+          </div>
+          <span class="rating-value">{{ car.rating }}</span>
+          <span class="rating-count">(128 reviews)</span>
+        </div>
+        
+        <div class="hero-price">
+          <span class="price-currency">$</span>
+          <span class="price-value">{{ car.price.toLocaleString() }}</span>
+          <span class="price-period">one-time payment</span>
+        </div>
+        
+        <div class="hero-scroll-indicator">
+          <span>Scroll to explore</span>
+          <ion-icon name="chevron-down-outline" class="bounce"></ion-icon>
+        </div>
+      </div>
+      
+      <!-- Hero Gradient Overlay -->
+      <div class="hero-gradient"></div>
+    </div>
+
+    <!-- Content Sheet -->
+    <div class="content-sheet">
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <ion-icon name="speedometer-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ car.topSpeedKmh }} km/h</div>
+            <div class="stat-label">Top Speed</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <ion-icon name="flash-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ car.horsepower }} HP</div>
+            <div class="stat-label">Horsepower</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ car.seats }}</div>
+            <div class="stat-label">Seats</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <ion-icon name="time-outline"></ion-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">5.2s</div>
+            <div class="stat-label">0-100 km/h</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="section">
+        <h2 class="section-title">About This Car</h2>
+        <p class="section-description">{{ car.description }}</p>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Transmission</span>
+            <span class="info-value">{{ car.transmission }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Fuel Type</span>
+            <span class="info-value">{{ car.fuelType }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Mileage</span>
+            <span class="info-value">{{ car.mileage.toLocaleString() }} miles</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Color</span>
+            <span class="info-value">{{ car.color }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="section">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+          <div class="feature-item" *ngFor="let feature of car.features">
+            <div class="feature-icon">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            </div>
+            <span class="feature-text">{{ feature }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Similar Cars (Optional) -->
+      <div class="section" *ngIf="similarCars.length > 0">
+        <div class="section-header">
+          <h2 class="section-title">Similar Cars</h2>
+          <button class="view-all-btn" type="button" (click)="viewSimilar()">
+            View all
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+        </div>
+        
+        <div class="similar-scroll">
+          <div class="similar-card" *ngFor="let similarCar of similarCars" (click)="openCar(similarCar.id)">
+            <div class="similar-card__image">
+              <img [src]="similarCar.imageUrl" [alt]="similarCar.make + ' ' + similarCar.model" />
+            </div>
+            <div class="similar-card__content">
+              <h4 class="similar-card__title">{{ similarCar.make }} {{ similarCar.model }}</h4>
+              <div class="similar-card__price">${{ similarCar.price.toLocaleString() }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews (Optional) -->
+      <div class="section">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer">
+              <div class="reviewer-avatar">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=100&q=80" alt="Alex Johnson" />
+              </div>
+              <div class="reviewer-info">
+                <div class="reviewer-name">Alex Johnson</div>
+                <div class="review-date">2 weeks ago</div>
+              </div>
+            </div>
+            <div class="review-rating">
+              <ion-icon name="star"></ion-icon>
+              <span>4.8</span>
+            </div>
+          </div>
+          <p class="review-text">
+            "Amazing car! The performance exceeded my expectations. The premium features make every drive enjoyable."
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed Action Bar -->
+    <div class="action-bar" [class.action-bar--hidden]="!isScrolled">
+      <div class="action-bar__content">
+        <div class="action-price">
+          <div class="action-price__label">Total Price</div>
+          <div class="action-price__value">${{ car.price.toLocaleString() }}</div>
+        </div>
+        
+        <div class="action-buttons">
+          <button class="action-btn action-btn--secondary" (click)="scheduleTestDrive()">
+            <ion-icon name="calendar-outline"></ion-icon>
+            Test Drive
+          </button>
+          <button class="action-btn action-btn--primary" (click)="buyNow()">
+            <ion-icon name="card-outline"></ion-icon>
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Error State -->
+  <ng-container *ngIf="!isLoading && !car">
+    <div class="error-container">
+      <div class="error-illustration">
+        <ion-icon name="car-outline" class="error-icon"></ion-icon>
+        <div class="error-wave"></div>
+      </div>
+      <h2 class="error-title">Car Not Found</h2>
+      <p class="error-description">
+        The car you're looking for doesn't exist or may have been removed from our inventory.
+      </p>
+      <div class="error-actions">
+        <button class="error-btn error-btn--secondary" (click)="goBack()">
+          Go Back
+        </button>
+        <button class="error-btn error-btn--primary" [routerLink]="['/tabs/home']">
+          Browse Cars
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

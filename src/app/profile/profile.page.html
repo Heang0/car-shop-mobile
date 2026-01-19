@@ -1,0 +1,131 @@
+<ion-header class="profile-header">
+  <ion-toolbar>
+    <div class="header-content">
+      <div class="header-left">
+        <button class="back-btn" (click)="goBack()" aria-label="Go back">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+        <h1 class="page-title">Profile</h1>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" aria-label="Notifications">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <span class="notification-badge">3</span>
+        </button>
+        <button class="header-btn" aria-label="Menu">
+          <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-page">
+  <!-- Profile Hero -->
+  <div class="profile-hero">
+    <div class="profile-banner">
+      <div class="banner-image"></div>
+      <div class="banner-overlay"></div>
+    </div>
+
+    <div class="profile-info">
+      <div class="avatar-container">
+        <div class="avatar-wrapper">
+          <img [src]="userProfile.avatar" alt="Profile Avatar" class="profile-avatar" />
+          <button class="edit-avatar-btn" aria-label="Edit avatar">
+            <ion-icon name="create-outline"></ion-icon>
+          </button>
+          <div class="verification-badge" *ngIf="userProfile.isVerified" 
+               title="Verified Account">
+            <ion-icon name="checkmark-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="profile-status">
+          <div class="status-dot" [class.status-dot--online]="userProfile.isOnline"></div>
+          <span class="status-text">{{ userProfile.isOnline ? 'Online' : 'Offline' }}</span>
+        </div>
+
+        <div class="profile-details">
+          <h2 class="profile-name">{{ userProfile.name }}</h2>
+          <p class="profile-email">{{ userProfile.email }}</p>
+          <div class="profile-location">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>{{ userProfile.location }}</span>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-value">{{ userProfile.stats.listings }}</div>
+            <div class="stat-label">Listings</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">{{ userProfile.stats.followers }}</div>
+            <div class="stat-label">Followers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">{{ userProfile.stats.following }}</div>
+            <div class="stat-label">Following</div>
+          </div>
+        </div>
+
+        <button class="edit-profile-btn" (click)="navigateTo({title: 'Edit Profile'})">
+          <ion-icon name="create-outline"></ion-icon>
+          <span>Edit Profile</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Items -->
+  <div class="section">
+    <h3 class="section-title">Account</h3>
+    <div class="menu-list">
+      <button 
+        *ngFor="let item of menuItems; trackBy: trackByIndex" 
+        class="menu-item" 
+        [class.menu-item--rate]="item.isRate"
+        (click)="navigateTo(item)"
+        [attr.aria-label]="item.title">
+        
+        <div class="menu-item__icon">
+          <ion-icon [name]="item.icon"></ion-icon>
+        </div>
+        
+        <div class="menu-item__content">
+          <span class="menu-item__title">{{ item.title }}</span>
+          <span class="menu-item__subtitle">{{ item.subtitle }}</span>
+        </div>
+        
+        <ion-icon name="chevron-forward-outline" class="menu-item__arrow"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Logout Section -->
+  <div class="logout-section">
+    <button class="logout-btn" (click)="logout()" aria-label="Logout">
+      <ion-icon name="log-out-outline"></ion-icon>
+      <span>Log Out</span>
+    </button>
+    
+    <p class="copyright">
+      © 2024 CarShop<br>
+      v1.0.0
+    </p>
+  </div>
+</ion-content>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+  <button class="quick-action" title="Chat Support" (click)="navigateTo({title: 'Support'})">
+    <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+  </button>
+  <button class="quick-action" title="Help Center" (click)="navigateTo({title: 'Help'})">
+    <ion-icon name="help-circle-outline"></ion-icon>
+  </button>
+  <button class="quick-action" title="Feedback" (click)="navigateTo({title: 'Feedback'})">
+    <ion-icon name="megaphone-outline"></ion-icon>
+  </button>
+</div>

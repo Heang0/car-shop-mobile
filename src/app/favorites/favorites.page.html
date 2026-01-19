@@ -1,0 +1,179 @@
+<ion-header class="page-header" [translucent]="true">
+  <ion-toolbar>
+    <div class="header-content">
+      <div class="header-left">
+        <button class="back-btn" (click)="goBack()" aria-label="Back">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+        <h1 class="page-title">My Favorites</h1>
+      </div>
+      
+      <div class="header-actions">
+        <button class="header-btn" (click)="sortFavorites()" aria-label="Sort">
+          <ion-icon name="funnel-outline"></ion-icon>
+        </button>
+        <button class="header-btn" (click)="clearAll()" aria-label="Clear all" *ngIf="favoriteCars.length > 0">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="favorites-page">
+  <!-- Empty State -->
+  <div *ngIf="favoriteCars.length === 0" class="empty-state">
+    <div class="empty-illustration">
+      <div class="heart-container">
+        <ion-icon name="heart-outline" class="heart-icon"></ion-icon>
+        <div class="heart-glow"></div>
+      </div>
+      <div class="sparkles">
+        <div class="sparkle" *ngFor="let i of [1,2,3,4,5]"></div>
+      </div>
+    </div>
+    
+    <h2 class="empty-title">No favorites yet</h2>
+    <p class="empty-description">
+      When you find cars you love, tap the heart icon to save them here for later.
+    </p>
+    
+    <div class="empty-actions">
+      <button class="browse-btn" [routerLink]="['/tabs/home']">
+        <ion-icon name="car-sport-outline"></ion-icon>
+        Browse Cars
+      </button>
+    </div>
+  </div>
+
+  <!-- Favorites Grid -->
+  <div *ngIf="favoriteCars.length > 0" class="favorites-container">
+    <div class="favorites-header">
+      <div class="favorites-stats">
+        <div class="stats-card">
+          <div class="stats-value">{{ favoriteCars.length }}</div>
+          <div class="stats-label">Cars saved</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-value">${{ getTotalValue() | number:'1.0-0' }}</div>
+          <div class="stats-label">Total value</div>
+        </div>
+      </div>
+      
+      <div class="sort-options" *ngIf="showSortOptions">
+        <button 
+          class="sort-option" 
+          [class.sort-option--active]="sortBy === 'recent'"
+          (click)="setSort('recent')">
+          Most Recent
+        </button>
+        <button 
+          class="sort-option" 
+          [class.sort-option--active]="sortBy === 'price-low'"
+          (click)="setSort('price-low')">
+          Price: Low to High
+        </button>
+        <button 
+          class="sort-option" 
+          [class.sort-option--active]="sortBy === 'price-high'"
+          (click)="setSort('price-high')">
+          Price: High to Low
+        </button>
+      </div>
+    </div>
+
+    <div class="favorites-grid">
+      <div class="favorite-card" *ngFor="let car of favoriteCars">
+        <div class="card-image" (click)="openDetail(car.id)">
+          <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" />
+          <button class="remove-favorite-btn" (click)="removeFromFavorites(car.id, $event)">
+            <ion-icon name="heart" style="color: #ef4444;"></ion-icon>
+          </button>
+          <div class="card-badge">
+            <span class="badge-text">{{ car.year }}</span>
+          </div>
+        </div>
+        
+        <div class="card-content">
+          <div class="card-header">
+            <h3 class="car-name">{{ car.make }} {{ car.model }}</h3>
+            <div class="car-tags">
+              <span class="car-tag">{{ car.fuelType }}</span>
+              <span class="car-tag">{{ car.transmission }}</span>
+            </div>
+          </div>
+          
+          <div class="car-specs">
+            <div class="spec">
+              <ion-icon name="speedometer-outline"></ion-icon>
+              <span>{{ car.topSpeedKmh }} km/h</span>
+            </div>
+            <div class="spec">
+              <ion-icon name="flash-outline"></ion-icon>
+              <span>{{ car.horsepower }} HP</span>
+            </div>
+            <div class="spec">
+              <ion-icon name="people-outline"></ion-icon>
+              <span>{{ car.seats }} seats</span>
+            </div>
+          </div>
+          
+          <div class="card-footer">
+            <div class="price-section">
+              <div class="price">${{ car.price.toLocaleString() }}</div>
+              <div class="mileage">{{ car.mileage.toLocaleString() }} miles</div>
+            </div>
+            
+            <div class="card-actions">
+              <button class="action-btn action-btn--secondary" (click)="compareCar(car.id)">
+                Compare
+              </button>
+              <button class="action-btn action-btn--primary" (click)="openDetail(car.id)">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compare Section -->
+    <div class="compare-section" *ngIf="compareCars.length > 0">
+      <h3 class="compare-title">Compare Cars ({{ compareCars.length }})</h3>
+      <div class="compare-list">
+        <div class="compare-item" *ngFor="let carId of compareCars; let i = index">
+          <div class="compare-car">
+            {{ getCarById(carId)?.make }} {{ getCarById(carId)?.model }}
+          </div>
+          <button class="compare-remove" (click)="removeFromCompare(carId)">
+            <ion-icon name="close"></ion-icon>
+          </button>
+        </div>
+      </div>
+      <button class="compare-action" (click)="startComparison()" *ngIf="compareCars.length >= 2">
+        Compare Now
+      </button>
+    </div>
+
+    <!-- Share Section -->
+    <div class="share-section">
+      <p class="share-text">Share your favorites with friends</p>
+      <div class="share-buttons">
+        <button class="share-btn" (click)="shareFavorites()">
+          <ion-icon name="share-outline"></ion-icon>
+          Share List
+        </button>
+        <button class="export-btn" (click)="exportFavorites()">
+          <ion-icon name="download-outline"></ion-icon>
+          Export
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Compare Button -->
+  <button class="fab-compare" *ngIf="compareCars.length > 0" (click)="startComparison()">
+    <ion-icon name="git-compare-outline"></ion-icon>
+    <span class="fab-badge">{{ compareCars.length }}</span>
+  </button>
+</ion-content>

@@ -1,20 +1,198 @@
-<ion-header [translucent]="true">
+<ion-header class="page-header" [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <div class="topbar">
+      <div class="topbar__left">
+        <div class="location">
+          <ion-icon name="location-outline" class="location-icon"></ion-icon>
+          <span class="location-text">New York, NY</span>
+          <ion-icon name="chevron-down-outline" class="chevron-icon"></ion-icon>
+        </div>
+        <h1 class="title">
+          Find Your
+          <span class="title-highlight">Dream Car</span>
+        </h1>
+      </div>
+
+      <button class="avatar" type="button" aria-label="Profile" routerLink="/tabs/profile">
+        <div class="avatar-inner">
+          <img [src]="avatarUrl" alt="Profile avatar" />
+          <span class="notification-badge" *ngIf="hasNotifications"></span>
+        </div>
+      </button>
+    </div>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="page" [fullscreen]="true" scrollEvents="true" (ionScroll)="handleScroll($event)">
+  <div class="content">
+    <!-- Search Section -->
+    <div class="search-section">
+      <div class="search-container">
+        <ion-searchbar
+          [(ngModel)]="searchTerm"
+          (ionInput)="applyFilters()"
+          placeholder="Search brand, model, or type"
+          class="modern-search"
+          show-clear-button="always"
+          animated="true">
+        </ion-searchbar>
+        
+        <button class="filter-btn" type="button" aria-label="Filter" (click)="openFilters()">
+          <ion-icon name="filter-outline"></ion-icon>
+          <span class="filter-badge" *ngIf="activeFiltersCount > 0">{{activeFiltersCount}}</span>
+        </button>
+      </div>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Categories -->
+    <div class="categories-section">
+      <h2 class="section-title">Categories</h2>
+      <div class="categories-scroll" #categoriesScroll>
+        <button 
+          *ngFor="let category of categoriesWithIcons" 
+          class="category-chip"
+          [class.category-chip--active]="selectedCategory === category.name"
+          (click)="setCategory(category.name)">
+          <div class="category-chip__icon">
+            <ion-icon [name]="category.icon"></ion-icon>
+          </div>
+          <span class="category-chip__text">{{ category.displayName }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Featured Cars -->
+    <div class="featured-section" *ngIf="featuredCars.length > 0">
+      <div class="section-header">
+        <h2 class="section-title">Featured Cars</h2>
+        <button class="view-all-btn" type="button" (click)="showAll()">
+          View all
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </div>
+      
+      <div class="featured-scroll">
+        <div class="featured-card" 
+             *ngFor="let car of featuredCars"
+             (click)="openDetail(car.id)"
+             [style.background]="'linear-gradient(135deg, ' + car.color + '20, ' + car.color + '10)'">
+          <div class="featured-card__header">
+            <div class="car-badge" [style.background]="car.color + '20'">
+              <span class="car-badge__text" [style.color]="car.color">{{ car.make }}</span>
+            </div>
+            <button class="favorite-btn" (click)="toggleFavorite(car.id, $event)">
+              <ion-icon 
+                [name]="isFavorite(car.id) ? 'heart' : 'heart-outline'"
+                [style.color]="isFavorite(car.id) ? '#ef4444' : '#6b7280'">
+              </ion-icon>
+            </button>
+          </div>
+          
+          <div class="featured-card__image">
+            <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" loading="lazy" />
+          </div>
+          
+          <div class="featured-card__content">
+            <h3 class="car-name">{{ car.make }} {{ car.model }}</h3>
+            <p class="car-tagline">{{ car.tagline }}</p>
+            
+            <div class="car-specs">
+              <div class="spec">
+                <ion-icon name="speedometer-outline"></ion-icon>
+                <span>{{ car.topSpeedKmh }} km/h</span>
+              </div>
+              <div class="spec">
+                <ion-icon name="flash-outline"></ion-icon>
+                <span>{{ car.horsepower }} HP</span>
+              </div>
+              <div class="spec">
+                <ion-icon name="people-outline"></ion-icon>
+                <span>{{ car.seats }} seats</span>
+              </div>
+            </div>
+            
+            <div class="car-footer">
+              <div class="price">
+                <span class="price-value">${{ car.price.toLocaleString() }}</span>
+                <span class="price-period">/one-time</span>
+              </div>
+              <div class="rating">
+                <ion-icon name="star" class="star-icon"></ion-icon>
+                <span>{{ car.rating }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommended Cars -->
+    <div class="recommended-section">
+      <div class="section-header">
+        <h2 class="section-title">Recommended For You</h2>
+        <div class="results-count">{{ visibleCars.length }} results</div>
+      </div>
+      
+      <div class="recommended-grid" *ngIf="visibleCars.length > 0">
+        <div class="car-card" 
+             *ngFor="let car of visibleCars; trackBy: trackById"
+             (click)="openDetail(car.id)">
+          <div class="car-card__image">
+            <img [src]="car.imageUrl" [alt]="car.make + ' ' + car.model" loading="lazy" />
+            <button class="quick-favorite-btn" (click)="toggleFavorite(car.id, $event)">
+              <ion-icon 
+                [name]="isFavorite(car.id) ? 'heart' : 'heart-outline'"
+                [style.color]="isFavorite(car.id) ? '#ef4444' : 'white'">
+              </ion-icon>
+            </button>
+            <div class="car-badge" [style.background]="car.color + '20'">
+              <span class="car-badge__text" [style.color]="car.color">{{ car.year }}</span>
+            </div>
+          </div>
+          
+          <div class="car-card__content">
+            <div class="car-card__header">
+              <h3 class="car-name">{{ car.make }} {{ car.model }}</h3>
+              <div class="car-type">
+                <ion-icon name="car-sport-outline"></ion-icon>
+                <span>{{ car.fuelType }}</span>
+              </div>
+            </div>
+            
+            <p class="car-description">{{ car.description | slice:0:60 }}...</p>
+            
+            <div class="car-card__footer">
+              <div class="price-section">
+                <div class="price-value">${{ car.price.toLocaleString() }}</div>
+                <div class="price-meta">{{ car.mileage.toLocaleString() }} miles</div>
+              </div>
+              
+              <div class="action-btn">
+                <ion-icon name="arrow-forward-circle"></ion-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="visibleCars.length === 0" class="empty-state">
+        <div class="empty-state__illustration">
+          <ion-icon name="search-outline" class="empty-icon"></ion-icon>
+          <div class="empty-wave"></div>
+        </div>
+        <h3 class="empty-state__title">No cars found</h3>
+        <p class="empty-state__description">Try adjusting your search or filter to find what you're looking for.</p>
+        <ion-button class="empty-state__btn" fill="clear" (click)="clearFilters()">
+          Clear all filters
+          <ion-icon name="close-circle-outline" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" (click)="scrollToTop()" [class.fab--visible]="showFab">
+      <ion-icon name="chevron-up-outline"></ion-icon>
+    </button>
   </div>
 </ion-content>

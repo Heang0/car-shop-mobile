@@ -1,2 +1,134 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// Ionic Variables and Theming
+// https://ionicframework.com/docs/theming
+
+:root {
+  /* Professional Color System - Limited Palette */
+  --ion-color-primary: #3b82f6; // Professional blue
+  --ion-color-primary-rgb: 59, 130, 246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #316fc2;
+  --ion-color-primary-tint: #4d91f7;
+
+  --ion-color-secondary: #64748b; // Gray for secondary elements
+  --ion-color-secondary-rgb: 100, 116, 139;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #576678;
+  --ion-color-secondary-tint: #738397;
+
+  --ion-color-tertiary: #10b981; // Green accent for success/positive actions
+  --ion-color-tertiary-rgb: 16, 185, 129;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0ea372;
+  --ion-color-tertiary-tint: #28c08e;
+
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ea372;
+  --ion-color-success-tint: #28c08e;
+
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #d88b0a;
+  --ion-color-warning-tint: #f6a824;
+
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  --ion-color-dark: #1e293b; // Dark gray-blue for backgrounds
+  --ion-color-dark-rgb: 30, 41, 59;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #1a2433;
+  --ion-color-dark-tint: #334155;
+
+  --ion-color-medium: #64748b;
+  --ion-color-medium-rgb: 100, 116, 139;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #576678;
+  --ion-color-medium-tint: #738397;
+
+  --ion-color-light: #f8fafc;
+  --ion-color-light-rgb: 248, 250, 252;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d9dce0;
+  --ion-color-light-tint: #f9fbfd;
+
+  /* App surface colors - Professional Theme */
+  --app-bg: #ffffff; /* White background for professional look */
+  --app-surface: #ffffff; /* White surfaces */
+  --app-surface-light: #f8fafc; /* Light gray-white */
+  --app-border: #e2e8f0; /* Light gray borders */
+  --app-border-light: #f1f5f9; /* Very light gray borders */
+
+  /* Text colors */
+  --app-text-primary: #1e293b; /* Dark gray-blue text */
+  --app-text-secondary: #64748b; /* Medium gray text */
+  --app-text-tertiary: #94a3b8; /* Light gray text */
+  --app-text-disabled: #cbd5e1; /* Disabled text */
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); /* Blue gradient */
+  --gradient-secondary: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Green gradient */
+  --gradient-dark: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); /* Dark gradient */
+  --gradient-surface: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); /* Surface gradient */
+}
+
+/* Update Ionic components for professional theme */
+ion-content {
+  --background: var(--app-bg);
+  --color: var(--app-text-primary);
+}
+
+/* Update Ionic components for professional theme */
+ion-toolbar {
+  --background: var(--app-surface);
+  --color: var(--app-text-primary);
+  --border-color: var(--app-border);
+}
+
+ion-card {
+  --background: var(--app-surface);
+  --color: var(--app-text-primary);
+}
+
+ion-item {
+  --background: transparent;
+  --color: var(--app-text-primary);
+  --border-color: var(--app-border);
+}
+
+ion-button {
+  --background: var(--gradient-primary);
+  --color: var(--app-text-primary-contrast);
+}
+
+ion-searchbar {
+  --background: var(--app-surface-light);
+  --color: var(--app-text-primary);
+  --placeholder-color: var(--app-text-tertiary);
+  --icon-color: var(--app-text-tertiary);
+}
+
+ion-segment {
+  --background: var(--app-surface-light);
+}
+
+ion-segment-button {
+  --background: var(--app-surface-light);
+  --background-checked: var(--gradient-primary);
+  --color: var(--app-text-secondary);
+  --color-checked: var(--app-text-primary-contrast);
+}

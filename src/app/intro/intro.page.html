@@ -1,0 +1,127 @@
+<ion-content [fullscreen]="true" class="intro">
+  <div class="intro__wrap">
+    <!-- Brand Header -->
+    <div class="brand-header">
+      <div class="brand">
+        <div class="brand__logo">
+          <ion-icon name="car-sport-outline"></ion-icon>
+        </div>
+        <div class="brand__name">CarShop</div>
+      </div>
+      
+      <button class="skip-btn" (click)="getStarted()" aria-label="Skip intro">
+        Skip
+      </button>
+    </div>
+
+    <!-- Hero Slideshow -->
+    <div class="hero-slideshow">
+      <div class="slideshow-container">
+        <div 
+          class="slide" 
+          *ngFor="let slide of slides; let i = index"
+          [class.slide--active]="i === activeIndex">
+          <div class="slide__image" [style.background-image]="'url(' + slide.imageUrl + ')'">
+            <div class="slide__gradient"></div>
+          </div>
+          <div class="slide__content">
+            <h1 class="slide__title">{{ slide.title }}</h1>
+            <p class="slide__subtitle">{{ slide.subtitle }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Indicator -->
+      <div class="progress-indicator">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="((activeIndex + 1) / slides.length) * 100"></div>
+        </div>
+        <div class="slide-counter">
+          <span class="current">{{ activeIndex + 1 }}</span>
+          <span class="separator">/</span>
+          <span class="total">{{ slides.length }}</span>
+        </div>
+      </div>
+
+      <!-- Navigation Dots -->
+      <div class="navigation-dots">
+        <button 
+          *ngFor="let s of slides; let i = index"
+          type="button"
+          class="nav-dot"
+          [class.nav-dot--active]="i === activeIndex"
+          (click)="goTo(i)"
+          [attr.aria-label]="'Go to slide ' + (i + 1)">
+        </button>
+      </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="intro-content">
+      <!-- Features -->
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature__icon">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+          <h3 class="feature__title">Smart Search</h3>
+          <p class="feature__description">Find your perfect car with advanced filters</p>
+        </div>
+        
+        <div class="feature">
+          <div class="feature__icon">
+            <ion-icon name="star-outline"></ion-icon>
+          </div>
+          <h3 class="feature__title">Top Ratings</h3>
+          <p class="feature__description">Browse highest-rated cars from trusted sources</p>
+        </div>
+        
+        <div class="feature">
+          <div class="feature__icon">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+          <h3 class="feature__title">Safe & Secure</h3>
+          <p class="feature__description">Protected transactions and verified listings</p>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-section">
+        <button class="cta-btn cta-btn--primary" (click)="getStarted()">
+          <span>Get Started</span>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+        
+        <button class="cta-btn cta-btn--secondary" (click)="exploreDemo()">
+          <ion-icon name="play-circle-outline"></ion-icon>
+          <span>Watch Demo</span>
+        </button>
+      </div>
+
+      <!-- Terms -->
+      <div class="terms">
+        <p class="terms-text">
+          By continuing, you agree to our
+          <a href="#" class="terms-link">Terms of Service</a>
+          and
+          <a href="#" class="terms-link">Privacy Policy</a>
+        </p>
+      </div>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <p class="social-text">Or continue with</p>
+        <div class="social-buttons">
+          <button class="social-btn social-btn--google">
+            <ion-icon name="logo-google"></ion-icon>
+            Google
+          </button>
+          <button class="social-btn social-btn--apple">
+            <ion-icon name="logo-apple"></ion-icon>
+            Apple
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

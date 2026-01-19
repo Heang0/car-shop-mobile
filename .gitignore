@@ -22,6 +22,12 @@ log.txt
 /www
 /platforms
 /plugins
+# Capacitor
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/build/
+.capacitor/
 
 # Compiled output
 /dist
